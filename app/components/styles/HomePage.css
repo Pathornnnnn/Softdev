@@ -1,0 +1,255 @@
+/* ตั้งค่าพื้นฐาน */
+* {
+  box-sizing: border-box;
+  font-family:
+    "Sarabun", Arial, sans-serif; /* แนะนำให้ใช้ font ที่รองรับภาษาไทยสวยๆ */
+}
+
+body {
+  margin: 0;
+  background-color: #f5f5f5;
+}
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-circle {
+  width: 50px;
+  height: 50px;
+  background: #ff4d4d; /* สีส้มแดง */
+  border-radius: 50%;
+  border: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon {
+  color: #ffcc00; /* สีเหลือง */
+  font-size: 24px;
+}
+
+.search-bar {
+  position: relative;
+  width: 300px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 8px 35px 8px 15px;
+  border: 1px solid #333;
+  border-radius: 20px;
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #333;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.notification {
+  position: relative;
+  cursor: pointer;
+  font-size: 20px;
+  color: #ffcc00; /* สีเหลืองกระดิ่ง */
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+}
+
+.btn-signin {
+  padding: 8px 20px;
+  border: 1px solid #333;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #333;
+}
+
+.btn-signup {
+  padding: 8px 20px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ================= Banner ================= */
+.banner {
+  height: 250px;
+  width: 100%;
+  /* Gradient เลียนแบบลายคลื่นสีแดง */
+  background: linear-gradient(120deg, #8b0000 0%, #b30000 40%, #ff3333 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* เพิ่มวงกลมจางๆ เพื่อทำ Layer ให้ดูเหมือนคลื่น (Optional) */
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-report {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 10px 40px;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-report:hover {
+  background: white;
+  color: #b30000;
+}
+
+/* ================= Main Layout ================= */
+.main-layout {
+  display: flex;
+  flex: 1; /* ขยายให้เต็มพื้นที่ที่เหลือ */
+  color: #333;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #dcdcdc; /* สีเทาด้านซ้าย */
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.filter-group h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-group input {
+  margin-right: 8px;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 30px 50px;
+  background: white;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 คอลัมน์ตามรูป */
+  gap: 20px;
+}
+
+.card-placeholder {
+  background: #e0e0e0; /* สีเทาของกล่อง */
+  aspect-ratio: 1 / 1; /* ให้เป็นสี่เหลี่ยมจัตุรัส */
+  border-radius: 12px;
+}
+
+/* ================= Footer ================= */
+.footer {
+  background: #dcdcdc;
+  padding: 15px;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  border-top: 1px solid #ccc;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+  .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+    flex-direction: row; /* เปลี่ยนเป็นแนวนอนในมือถือ */
+    justify-content: space-around;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

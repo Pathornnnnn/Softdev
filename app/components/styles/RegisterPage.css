@@ -1,0 +1,197 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #222; /* พื้นหลัง Body สีเข้มตามรูป */
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =======================
+   MAIN CONTAINER
+======================= */
+.container {
+  width: 90%;
+  max-width: 900px;
+  height: 550px; /* เพิ่มความสูงนิดหน่อยให้พอดีกับ 3 ช่อง */
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* =======================
+   LEFT: FORM SECTION (สีขาว/ชมพูอ่อน)
+======================= */
+.form-section {
+  flex: 1;
+  background: #e8dada; /* ปรับสีพื้นหลังให้ออกเทาอมชมพูตามรูป */
+  background: linear-gradient(
+    135deg,
+    #fdfbfb 0%,
+    #ebedee 100%
+  ); /* หรือใช้สีขาวนวล */
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.title {
+  margin-bottom: 30px;
+  color: black;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* =======================
+   RIGHT: BANNER SECTION (สีแดงเข้ม)
+======================= */
+.banner-section {
+  flex: 1;
+  /* ใช้ Gradient เดิมของคุณ แต่ปรับทิศทางให้ดูมีมิติ */
+  background: linear-gradient(135deg, #4b0000 0%, #b31217 50%, #ff3b3b 100%);
+  color: white;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+/* ถ้าคุณมีรูป Background ลายคลื่น ให้ใส่ตรงนี้ */
+/* .banner-section {
+    background-image: url('path-to-your-wave-image.png');
+    background-size: cover;
+} */
+
+.banner-content h1 {
+  font-size: 42px;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.banner-content h2 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: bold;
+}
+
+.line {
+  width: 60px;
+  height: 5px;
+  background: white;
+  margin: 20px auto 0;
+  border-radius: 10px;
+}
+
+/* =======================
+   INPUT STYLES
+======================= */
+.inputBox {
+  border: 1px solid #888; /* ขอบเข้มขึ้นนิดนึงตามรูป */
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: transparent; /* ตามรูปพื้นหลัง Input โปร่งใส */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inputBox input {
+  border: none;
+  outline: none;
+  background: none;
+  width: 100%;
+  color: black;
+  font-size: 15px;
+}
+
+.inputBox input::placeholder {
+  color: #666;
+}
+
+.icon,
+.eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #333;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.eye:hover {
+  color: red;
+}
+
+/* =======================
+   BUTTON & FOOTER
+======================= */
+.btn-signup {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: red; /* สีแดงสดตามรูป */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.2s ease;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+}
+
+.btn-signup:hover {
+  background: #cc0000;
+}
+
+.footer-text {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 14px;
+  color: black;
+  font-weight: bold;
+}
+
+.link-login {
+  color: red;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.link-login:hover {
+  text-decoration: underline;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* เมื่อจอมือถือ ให้ส่วน Banner ไปอยู่ด้านบน (หรือล่างแล้วแต่ชอบ) */
+  .banner-section {
+    padding: 40px 20px;
+    order: -1; /* ใส่บรรทัดนี้ถ้าอยากให้ Banner อยู่บนสุดในมือถือ */
+  }
+
+  .form-section {
+    padding: 40px 20px;
+  }
+}
